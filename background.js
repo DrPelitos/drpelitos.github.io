@@ -4,15 +4,15 @@ const ctx = canvas.getContext("2d");
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
 
-var mouse = [0,0];
-var particles = [];
+let particles = [];
+let colors = {background: "#6e9eeb", particles: "white"}
 
 document.addEventListener("mousemove", (e) => {
     particles.forEach(particle => {
-		deltaX = particle.x - e.clientX;
-		deltaY = particle.y - e.clientY;
-		distance = Math.sqrt((deltaX * deltaX) + (deltaY * deltaY));
-		if (Math.abs(distance) < 50){
+		const deltaX = particle.x - e.clientX;
+		const deltaY = particle.y - e.clientY;
+		const distance = Math.hypot(deltaX, deltaY);
+		if (distance > 0 && distance < 50){
 			particle.push(deltaX, deltaY, distance);
 		}
 	})
@@ -43,27 +43,30 @@ class Particle {
     }
 
     draw(){
-        ctx.fillStyle = "white";
+        ctx.fillStyle = colors.particles;
         ctx.beginPath();
         ctx.arc(this.x, this.y, 4, 0,Math.PI * 2);
         ctx.fill();
     }
-	push(deltaX, deltaY){
+	push(deltaX, deltaY, distance){
 		this.xVel += (deltaX / distance) *2
 		this.yVel += (deltaY / distance) *2
 	}
 }
 
 function init() {
-	balls = new URL(document.location).searchParams.get("p")
-	if (balls == null){balls = canvas.width}
+	const params = new URL(document.location).searchParams;
+	colors.background = params.get("bg") ?? colors.background;
+	colors.particles  = params.get("pc") ?? colors.particles;
+	
+	const balls = Number(params.get("p")) || Math.min(canvas.width, 2000);
     for (let i = 0; i < balls; i++) {
         particles.push(new Particle(Math.random() * canvas.width, Math.random() * canvas.height));
     }
 }
 
 function update(){
-    ctx.fillStyle = "#6e9eeb";
+    ctx.fillStyle = colors.background;
     ctx.fillRect(0, 0, canvas.width, canvas.height)
 
     particles.forEach(particle => {
