@@ -20,6 +20,10 @@ config.numBalls   = Number(params.get("p")) || config.numBalls;
 config.background = params.get("bg")		?? config.background;
 config.particles  = params.get("pc")		?? config.particles;
 
+if (new Date().getMonth() === 11 && !params.has("xmas")) {
+	params.set("xmas", "true");
+}
+
 config.xmas = params.get("xmas") == "true";
 if (config.xmas) {
 	config.background = "#C8102E"
@@ -71,7 +75,8 @@ class Particle {
         this.xVel = Math.random() * 1 -0.5;
         this.yVel = Math.random() * 1 -0.5;
         this.phase = Math.random() * Math.PI * 2;
-        this.radius = Math.random() * 3 + 2;
+        this.radius = 4;
+        if (config.xmas) {Math.random() * 3 + 2;}
     }
 
     update(time) {
@@ -88,7 +93,7 @@ class Particle {
     }
 
 	updateXmas(time) {
-		// if (Math.abs(this.xVel) > 0.2){this.xVel *= 0.90}
+		// if (Math.abs(this.xVel) > 0.2){this.xVel *= 0.95}
 		// if (Math.abs(this.yVel) > 0.5){this.yVel *= 0.95}
 		
 		this.x += Math.sin(time + this.phase) // + this.xVel;
