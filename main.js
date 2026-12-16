@@ -22,6 +22,7 @@ config.particles  = params.get("pc")		?? config.particles;
 
 if (new Date().getMonth() === 11 && !params.has("xmas")) {
 	params.set("xmas", "true");
+	window.history.replaceState({}, "", `?${params}`);
 }
 
 config.xmas = params.get("xmas") == "true";
