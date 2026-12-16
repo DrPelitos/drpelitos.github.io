@@ -33,17 +33,17 @@ if (config.xmas) {
 	        color: #2e8b57;
 	        font-weight: bold;
 	    }
-	
+
 	    a:visited {
-	        color: #c0392b;
+	        color: #1b5e20;
 	    }
-	
+
 	    a:hover {
-	        color: #e67e22;
+	        color: #66bb6a;
 	    }
-	
+
 	    a:active {
-	        color: #f1c40f;
+	        color: #a5d6a7;
 	    }
 	`;
 	document.head.appendChild(style);
@@ -102,7 +102,7 @@ class Particle {
         this.yVel = 0.5;
         this.y += this.yVel;
 
-        if (this.y > canvas.maxHeight) {
+        if (this.y > canvas.maxHeight + this.radius) {
         	this.y = -5
         }
 	}
