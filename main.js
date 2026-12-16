@@ -76,7 +76,7 @@ class Particle {
         this.yVel = Math.random() * 1 -0.5;
         this.phase = Math.random() * Math.PI * 2;
         this.radius = 4;
-        if (config.xmas) {Math.random() * 3 + 2;}
+        if (config.xmas) {this.radius = Math.random() * 3 + 2;}
     }
 
     update(time) {
